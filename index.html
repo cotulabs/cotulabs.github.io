@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CoTuLabs - Coming Soon</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -58,20 +59,21 @@
             --text-secondary: #94a3b8;
             --text-muted: #94a3b8;
             --heading-color: #ffffff;
-            --heading-shadow: rgba(6, 182, 212, 0.3);
-            --accent-cyan: #22d3ee;
-            --accent-blue: #60a5fa;
-            --logo-border: #1e293b;
-            --logo-bg: #0f172a;
+            --heading-shadow: rgba(1, 182, 214, 0.3);
+            --accent-cyan: #6adeeb;
+            --accent-blue: #01b6d6;
+            --logo-border: rgba(1, 182, 214, 0.45);
+            --logo-bg: #ffffff;
+            --logo-glow: linear-gradient(135deg, rgba(1, 182, 214, 0.6), rgba(106, 222, 235, 0.5), rgba(243, 204, 138, 0.45));
             --pill-bg: rgba(15, 23, 42, 0.6);
             --pill-border: rgba(30, 41, 59, 0.8);
             --pill-text: #cbd5e1;
             --ict-bg: #1e293b;
             --ict-text: #94a3b8;
             --divider-color: rgba(15, 23, 42, 0.8);
-            --status-bg: rgba(34, 211, 238, 0.1);
-            --status-border: rgba(34, 211, 238, 0.3);
-            --status-text: #22d3ee;
+            --status-bg: rgba(1, 182, 214, 0.12);
+            --status-border: rgba(106, 222, 235, 0.35);
+            --status-text: #6adeeb;
         }
 
         body {
@@ -101,10 +103,15 @@
             transition: color var(--transition-duration) ease-in-out;
         }
 
+        .logo-glow {
+            background: var(--logo-glow);
+            transition: background var(--transition-duration) ease-in-out, opacity 0.5s ease-in-out;
+        }
+
         .logo-img {
             border-color: var(--logo-border);
             background-color: var(--logo-bg);
-            transition: border-color var(--transition-duration) ease-in-out, background-color var(--transition-duration) ease-in-out;
+            transition: border-color var(--transition-duration) ease-in-out, background-color var(--transition-duration) ease-in-out, transform 0.3s ease-out;
         }
 
         .pill {
@@ -526,12 +533,12 @@
 
     <div class="relative z-10 max-w-2xl text-center px-4">
 
-        <div class="relative w-40 h-40 mx-auto mb-8 group flex-shrink-0">
+        <div class="relative w-40 h-40 md:w-44 md:h-44 mx-auto mb-7 group flex-shrink-0">
             <div
-                class="absolute -inset-1 bg-gradient-to-r block from-cyan-500 to-blue-500 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200 animate-pulse-slow">
+                class="logo-glow absolute -inset-1.5 block rounded-full blur-md opacity-45 group-hover:opacity-80 animate-pulse-slow">
             </div>
             <img src="logo.png" alt="CoTuLabs Logo"
-                class="logo-img relative w-full h-full rounded-full object-cover border-2 shadow-2xl">
+                class="logo-img relative w-full h-full rounded-full object-contain border-2 shadow-2xl">
         </div>
 
         <div class="inline-flex flex-wrap items-center justify-center gap-3 mb-6">
@@ -561,12 +568,16 @@
             </div>
         </div>
 
-        <h1 class="heading text-6xl font-black tracking-tight mb-4 select-none">
+        <h1 class="heading text-6xl font-black tracking-tight mb-2 select-none">
             CoTuLabs
         </h1>
 
+        <p class="status-title text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] mb-6 select-none">
+            Computational Vision and Text Understanding Labs
+        </p>
+
         <p class="subtitle text-lg md:text-xl max-w-xl mx-auto font-medium leading-relaxed mb-12">
-            Advancing AI Research through <span class="accent-cyan font-semibold">Natural Language Processing</span> &
+            Advancing AI Research through <span class="accent-cyan font-semibold">Natural Language Processing</span> and
             <span class="accent-blue font-semibold">Computer Vision</span>.
         </p>
 
@@ -619,8 +630,9 @@
                 '--heading-shadow': 'rgba(251, 146, 60, 0.2)',
                 '--accent-cyan': '#9a3412',
                 '--accent-blue': '#9d174d',
-                '--logo-border': 'rgba(251, 146, 60, 0.4)',
-                '--logo-bg': '#ffebb5',
+                '--logo-border': 'rgba(243, 204, 138, 0.8)',
+                '--logo-bg': '#ffffff',
+                '--logo-glow': 'linear-gradient(135deg, rgba(243, 204, 138, 0.75), rgba(251, 146, 60, 0.55), rgba(244, 114, 182, 0.4))',
                 '--pill-bg': 'rgba(255, 255, 255, 0.35)',
                 '--pill-border': 'rgba(251, 146, 60, 0.3)',
                 '--pill-text': '#2d1c2c',
@@ -656,24 +668,25 @@
                 '--boat-color': '#030509',
                 '--boat-light-opacity': 0,
                 '--water-ripple-opacity': 0.1,
-                '--text-primary': '#0f172a',
-                '--text-secondary': '#334155',
-                '--text-muted': '#475569',
-                '--heading-color': '#0f172a',
-                '--heading-shadow': 'rgba(0, 0, 0, 0.05)',
-                '--accent-cyan': '#0369a1',
-                '--accent-blue': '#1d4ed8',
-                '--logo-border': 'rgba(14, 165, 233, 0.4)',
-                '--logo-bg': '#f0f9ff',
+                '--text-primary': '#0a2643',
+                '--text-secondary': '#1e3a5f',
+                '--text-muted': '#334e68',
+                '--heading-color': '#0a2643',
+                '--heading-shadow': 'rgba(10, 38, 67, 0.08)',
+                '--accent-cyan': '#0284a8',
+                '--accent-blue': '#0a2643',
+                '--logo-border': 'rgba(10, 38, 67, 0.18)',
+                '--logo-bg': '#ffffff',
+                '--logo-glow': 'linear-gradient(135deg, rgba(1, 182, 214, 0.45), rgba(10, 38, 67, 0.2), rgba(243, 204, 138, 0.45))',
                 '--pill-bg': 'rgba(255, 255, 255, 0.5)',
-                '--pill-border': 'rgba(14, 165, 233, 0.25)',
-                '--pill-text': '#0f172a',
-                '--ict-bg': 'rgba(15, 23, 42, 0.1)',
-                '--ict-text': '#334155',
-                '--divider-color': 'rgba(15, 23, 42, 0.12)',
-                '--status-bg': '#e0f2fe',
-                '--status-border': '#bae6fd',
-                '--status-text': '#0369a1',
+                '--pill-border': 'rgba(10, 38, 67, 0.16)',
+                '--pill-text': '#0a2643',
+                '--ict-bg': 'rgba(10, 38, 67, 0.08)',
+                '--ict-text': '#1e3a5f',
+                '--divider-color': 'rgba(10, 38, 67, 0.12)',
+                '--status-bg': 'rgba(1, 182, 214, 0.12)',
+                '--status-border': 'rgba(1, 182, 214, 0.35)',
+                '--status-text': '#0284a8',
                 '--cai-rang-opacity': 0
             },
             sunset: {
@@ -707,8 +720,9 @@
                 '--heading-shadow': 'rgba(244, 63, 94, 0.4)',
                 '--accent-cyan': '#fef08a',
                 '--accent-blue': '#fda4af',
-                '--logo-border': 'rgba(244, 63, 94, 0.4)',
-                '--logo-bg': '#881337',
+                '--logo-border': 'rgba(243, 204, 138, 0.55)',
+                '--logo-bg': '#ffffff',
+                '--logo-glow': 'linear-gradient(135deg, rgba(243, 204, 138, 0.55), rgba(244, 63, 94, 0.5), rgba(1, 182, 214, 0.4))',
                 '--pill-bg': 'rgba(15, 23, 42, 0.4)',
                 '--pill-border': 'rgba(244, 63, 94, 0.2)',
                 '--pill-text': '#f1f5f9',
@@ -748,20 +762,21 @@
                 '--text-secondary': '#94a3b8',
                 '--text-muted': '#94a3b8',
                 '--heading-color': '#ffffff',
-                '--heading-shadow': 'rgba(6, 182, 212, 0.3)',
-                '--accent-cyan': '#22d3ee',
-                '--accent-blue': '#60a5fa',
-                '--logo-border': '#1e293b',
-                '--logo-bg': '#0f172a',
+                '--heading-shadow': 'rgba(1, 182, 214, 0.3)',
+                '--accent-cyan': '#6adeeb',
+                '--accent-blue': '#01b6d6',
+                '--logo-border': 'rgba(1, 182, 214, 0.45)',
+                '--logo-bg': '#ffffff',
+                '--logo-glow': 'linear-gradient(135deg, rgba(1, 182, 214, 0.6), rgba(106, 222, 235, 0.5), rgba(243, 204, 138, 0.45))',
                 '--pill-bg': 'rgba(15, 23, 42, 0.6)',
                 '--pill-border': 'rgba(30, 41, 59, 0.8)',
                 '--pill-text': '#cbd5e1',
                 '--ict-bg': '#1e293b',
                 '--ict-text': '#94a3b8',
                 '--divider-color': 'rgba(15, 23, 42, 0.8)',
-                '--status-bg': 'rgba(34, 211, 238, 0.1)',
-                '--status-border': 'rgba(34, 211, 238, 0.3)',
-                '--status-text': '#22d3ee',
+                '--status-bg': 'rgba(1, 182, 214, 0.12)',
+                '--status-border': 'rgba(106, 222, 235, 0.35)',
+                '--status-text': '#6adeeb',
                 '--cai-rang-opacity': 0
             }
         };
