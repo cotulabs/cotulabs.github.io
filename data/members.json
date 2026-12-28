@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Quoc-Khang Tran",
+    "initials": "QT",
+    "role": "Principal Investigator",
+    "group": "faculty",
+    "affiliation": [
+      "Lecturer, Can Tho University",
+      "PhD Candidate, IMT Atlantique (LS2N, Nantes, France)"
+    ],
+    "focus": ["Computer Vision", "Multimodal"],
+    "interests": ["Vision-Language", "Constraint Programming", "Pattern Mining", "Computer Vision"],
+    "avatar": "",
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=oRG-nwoAAAAJ&hl=vi"
+    }
+  },
+  {
+    "name": "Minh-Thien Nguyen",
+    "initials": "MN",
+    "role": "Researcher",
+    "group": "researchers",
+    "affiliation": "NLP and Large Language Models",
+    "focus": ["NLP", "Multimodal"],
+    "interests": ["Natural Language Processing", "Large Language Models"],
+    "avatar": "",
+    "links": {
+      "scholar": "https://scholar.google.com/citations?user=0DsVBW4AAAAJ&hl=vi",
+      "github": "https://github.com/minhnguyent546",
+      "huggingface": "https://huggingface.co/minhnguyent546"
+    }
+  },
+  {
+    "name": "Cong-Huan Tran",
+    "initials": "CT",
+    "role": "Master Student",
+    "group": "students",
+    "affiliation": "MSc Student, Kyoto Institute of Technology, Japan",
+    "focus": ["Computer Vision"],
+    "interests": ["Computer Vision"],
+    "avatar": "",
+    "links": {
+      "huggingface": "https://huggingface.co/huantran2004"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tran-2026-viclip-ot",
+    "title": "ViCLIP-OT: a structure-aware vision-language model for Vietnamese image-text retrieval",
+    "authors": [
+      { "name": "Quoc-Khang Tran", "lab": true, "equal": true },
+      { "name": "Minh-Thien Nguyen", "lab": true, "equal": true },
+      { "name": "Nguyen-Khang Pham", "lab": true, "corresponding": true }
+    ],
+    "venue": "Machine Vision and Applications 38(1)",
+    "year": 2026,
+    "area": "Multimodal",
+    "highlight": "Springer",
+    "badges": ["Scopus Q2", "SCIE Q3"],
+    "awards": {
+      "bestPaper": false,
+      "bestStudentPaper": false,
+      "oral": false,
+      "spotlight": false,
+      "honorableMention": false
+    },
+    "abstract": "Image-text retrieval is a central task in vision-language learning, yet existing large-scale models remain strongly biased toward high-resource languages. Vietnamese, in particular, lacks both large-scale aligned image-text corpora and retrieval models specifically optimized for its linguistic characteristics. This paper proposes ViCLIP-OT, a Vietnamese vision-language retrieval model that combines contrastive representation learning with a structure-aware optimal transport regularizer. The core component of the framework is the Similarity-Graph Regularized Optimal Transport (SIGROT) loss, which computes bidirectional entropy-regularized unbalanced optimal transport (UOT) plans and regularizes them using a similarity graph derived from fixed pretrained embeddings. The graph guides transport mass toward pairs with higher semantic similarity, providing batch-level relational supervision in addition to the matched and mismatched pair supervision of the contrastive objective. The proposed framework is instantiated with a DINOv3-based visual encoder and a Vietnamese Sentence-BERT textual encoder, and is evaluated on three Vietnamese image-text retrieval benchmarks: UIT-OpenViIC, KTVIC, and Crossmodal-3600. Experimental results show that ViCLIP-OT consistently improves over CLIP and SigLIP baselines in both in-domain and zero-shot settings. On UIT-OpenViIC, ViCLIP-OT improves the average Recall@K over CLIP by 5.75 percentage points, while on Crossmodal-3600 it yields an 11.72-point zero-shot improvement. Embedding-space analysis shows higher alignment scores and smaller modality gaps for models trained with SIGROT. These results indicate that similarity-graph regularized optimal transport is an effective and computationally practical mechanism for low-resource vision-language retrieval.",
+    "links": {
+      "paper": "https://link.springer.com/article/10.1007/s00138-026-01956-0",
+      "code": "",
+      "dataset": ""
+    },
+    "pipeline": {
+      "image": "assets/pipelines/viclipot.png",
+      "caption": "Overview of the ViCLIP-OT framework with Similarity-Graph Regularized Optimal Transport (SIGROT)."
+    },
+    "bibtex": "@article{tran2026viclipot,\n  title={ViCLIP-OT: a structure-aware vision-language model for Vietnamese image-text retrieval},\n  author={Tran, Quoc-Khang and Nguyen, Minh-Thien and Pham, Nguyen-Khang},\n  journal={Machine Vision and Applications},\n  volume={38},\n  number={1},\n  pages={26},\n  year={2026},\n  publisher={Springer Berlin Heidelberg},\n  doi={10.1007/s00138-026-01956-0}\n}"
+  }
+]

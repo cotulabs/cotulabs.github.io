@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - CoTuLabs</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="min-h-screen flex flex-col overflow-x-hidden relative">
+    <div id="backdrop-mount"></div>
+    <div id="header-mount"></div>
+
+    <main id="main-content" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+        <section class="text-center mb-10">
+            <div class="pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium mb-4">
+                <svg class="pill-icon w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>Research Output</span>
+            </div>
+
+            <h1 class="heading text-4xl sm:text-5xl font-black tracking-tight mb-3">
+                Publications
+            </h1>
+
+            <p class="subtitle text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Selected papers in <span class="accent-cyan font-semibold">Natural Language Processing</span>,
+                <span class="accent-blue font-semibold">Computer Vision</span>, and Multimodal AI from CoTuLabs.
+            </p>
+        </section>
+
+        <section aria-label="Filter publications" class="surface-card rounded-2xl p-4 sm:p-5 mb-10 flex flex-col gap-4">
+            <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                <div class="relative flex-1 max-w-md">
+                    <label for="pub-search" class="sr-only">Search publications</label>
+                    <svg class="w-4 h-4 status-title absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+                    </svg>
+                    <input id="pub-search" type="search" placeholder="Search title, author, or venue..." class="search-input w-full pl-10 pr-4 py-2 rounded-full text-sm">
+                </div>
+                <p id="pub-count" aria-live="polite" class="status-title text-xs sm:text-sm tabular-nums"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div id="area-filters" role="group" aria-label="Filter by research area" class="flex flex-wrap items-center gap-2"></div>
+                <div id="year-filters" role="group" aria-label="Filter by year" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+        </section>
+
+        <div id="publications-container" class="flex flex-col gap-10"></div>
+    </main>
+
+    <dialog id="bibtex-dialog" class="bibtex-dialog rounded-2xl max-w-2xl w-[92vw] p-0 shadow-2xl" aria-labelledby="bibtex-title">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <h2 id="bibtex-title" class="heading text-lg font-bold">BibTeX Citation</h2>
+                    <p id="bibtex-paper-title" class="subtitle text-xs sm:text-sm mt-0.5 line-clamp-2"></p>
+                </div>
+                <button type="button" id="bibtex-close" aria-label="Close citation dialog" class="action-chip w-8 h-8 rounded-full inline-flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <pre class="search-input rounded-xl p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed whitespace-pre"><code id="bibtex-code"></code></pre>
+
+            <div class="flex items-center justify-end gap-2 mt-4">
+                <span id="copy-status" aria-live="polite" class="text-xs font-medium accent-cyan"></span>
+                <button type="button" id="bibtex-copy" class="status-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+                    <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Copy BibTeX</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="relative z-10 flex flex-col items-center gap-2 pb-6 pt-4 px-4 text-center">
+        <p class="status-title text-[10px] opacity-75">
+            &copy; 2026 CoTuLabs. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script>
+        initCoTuLabsPage('publications');
+
+        const AREAS = ['All', 'NLP', 'Computer Vision', 'Multimodal'];
+
+        const AWARD_BADGES = [
+            { key: 'bestPaper', label: 'Best Paper', cls: 'badge-gold' },
+            { key: 'bestStudentPaper', label: 'Best Student Paper', cls: 'badge-gold' },
+            { key: 'oral', label: 'Oral', cls: 'status-pill' },
+            { key: 'spotlight', label: 'Spotlight', cls: 'badge-gold' },
+            { key: 'honorableMention', label: 'Honorable Mention', cls: 'badge-gold' }
+        ];
+
+        const STAR_ICON = '<svg class="w-3 h-3 flex-shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.175 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z"/></svg>';
+
+        let PUBLICATIONS = [];
+        let years = ['All'];
+
+        const PAGE_SIZE = 6;
+
+        const state = {
+            area: 'All',
+            year: 'All',
+            query: '',
+            visibleCount: PAGE_SIZE
+        };
+
+        let lastFiltered = [];
+        let sentinelObserver = null;
+
+        function renderFilterButtons() {
+            const areaWrap = document.getElementById('area-filters');
+            areaWrap.innerHTML = AREAS.map(area => {
+                const pressed = state.area === area ? 'true' : 'false';
+                return `<button type="button" data-area="${escapeHtml(area)}" aria-pressed="${pressed}" class="filter-pill px-3 py-1 rounded-full text-xs font-medium">${escapeHtml(area)}</button>`;
+            }).join('');
+
+            const yearWrap = document.getElementById('year-filters');
+            yearWrap.innerHTML = years.map(year => {
+                const label = year === 'All' ? 'All Years' : String(year);
+                const pressed = String(state.year) === String(year) ? 'true' : 'false';
+                return `<button type="button" data-year="${escapeHtml(year)}" aria-pressed="${pressed}" class="filter-pill px-3 py-1 rounded-full text-xs font-medium tabular-nums">${escapeHtml(label)}</button>`;
+            }).join('');
+        }
+
+        function getFilteredPublications() {
+            const q = state.query.trim().toLowerCase();
+            return PUBLICATIONS.filter(pub => {
+                if (state.area !== 'All' && pub.area !== state.area) return false;
+                if (state.year !== 'All' && String(pub.year) !== String(state.year)) return false;
+                if (q) {
+                    const haystack = [
+                        pub.title,
+                        pub.venue,
+                        pub.area,
+                        pub.highlight || '',
+                        pub.authors.map(a => a.name).join(' ')
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function disconnectSentinel() {
+            if (sentinelObserver) {
+                sentinelObserver.disconnect();
+                sentinelObserver = null;
+            }
+        }
+
+        function loadMorePublications() {
+            if (state.visibleCount >= lastFiltered.length) return;
+            state.visibleCount = Math.min(state.visibleCount + PAGE_SIZE, lastFiltered.length);
+            renderPublications(false);
+        }
+
+        function renderPublications(resetVisible = true) {
+            if (resetVisible) {
+                state.visibleCount = PAGE_SIZE;
+            }
+            disconnectSentinel();
+
+            const filtered = getFilteredPublications();
+            lastFiltered = filtered;
+
+            const countEl = document.getElementById('pub-count');
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'publication' : 'publications'}`;
+
+            const container = document.getElementById('publications-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="surface-card rounded-2xl p-10 text-center">
+                        <p class="heading font-semibold text-base mb-1">No matching publications found</p>
+                        <p class="subtitle text-sm">Try clearing your search query or selecting another filter.</p>
+                    </div>`;
+                return;
+            }
+
+            const visible = filtered.slice(0, state.visibleCount);
+            const hasMore = visible.length < filtered.length;
+
+            const grouped = new Map();
+            visible.forEach(pub => {
+                if (!grouped.has(pub.year)) grouped.set(pub.year, []);
+                grouped.get(pub.year).push(pub);
+            });
+
+            const sortedYears = Array.from(grouped.keys()).sort((a, b) => b - a);
+            const sectionsHtml = sortedYears.map(year => {
+                const items = grouped.get(year).map(pub => {
+                    const authorsHtml = pub.authors.map(author => {
+                        const markers = [
+                            author.equal ? '*' : '',
+                            author.corresponding ? '&dagger;' : ''
+                        ].filter(Boolean).join('');
+                        const sup = markers ? `<sup class="accent-cyan font-semibold ml-0.5">${markers}</sup>` : '';
+                        return author.lab
+                            ? `<span class="font-semibold" style="color: var(--text-primary);">${escapeHtml(author.name)}</span>${sup}`
+                            : `<span>${escapeHtml(author.name)}</span>${sup}`;
+                    }).join(', ');
+
+                    const hasEqual = pub.authors.some(a => a.equal);
+                    const hasCorresponding = pub.authors.some(a => a.corresponding);
+                    const authorNotes = [
+                        hasEqual ? '* Equal contribution' : '',
+                        hasCorresponding ? '&dagger; Corresponding author' : ''
+                    ].filter(Boolean).join(', ');
+                    const authorNoteHtml = authorNotes
+                        ? `<p class="status-title text-[11px] mb-4">${authorNotes}</p>`
+                        : '';
+
+                    const highlightBadge = pub.highlight
+                        ? `<span class="badge-gold text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(pub.highlight)}</span>`
+                        : '';
+
+                    const extraBadges = Array.isArray(pub.badges)
+                        ? pub.badges
+                            .filter(Boolean)
+                            .map(b => `<span class="ict-tag text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(b)}</span>`)
+                            .join('')
+                        : '';
+
+                    const awardBadges = pub.awards
+                        ? AWARD_BADGES
+                            .filter(badge => pub.awards[badge.key])
+                            .map(badge => `<span class="${badge.cls} text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">${STAR_ICON}<span>${escapeHtml(badge.label)}</span></span>`)
+                            .join('')
+                        : '';
+
+                    const actionLinks = [];
+                    if (pub.links?.paper) {
+                        actionLinks.push(`<a href="${escapeHtml(pub.links.paper)}" target="_blank" rel="noopener noreferrer" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">Paper</a>`);
+                    }
+                    if (pub.links?.code) {
+                        actionLinks.push(`<a href="${escapeHtml(pub.links.code)}" target="_blank" rel="noopener noreferrer" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">Code</a>`);
+                    }
+                    if (pub.links?.dataset) {
+                        actionLinks.push(`<a href="${escapeHtml(pub.links.dataset)}" target="_blank" rel="noopener noreferrer" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">Dataset</a>`);
+                    }
+                    const pipelineData = normalizePipeline(pub.pipeline);
+                    if (pub.bibtex) {
+                        actionLinks.push(`<button type="button" data-bibtex-id="${escapeHtml(pub.id)}" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">BibTeX</button>`);
+                    }
+
+                    const pipelineFigure = pipelineData
+                        ? `
+                            <figure class="w-full md:w-64 lg:w-72 flex-shrink-0 flex flex-col gap-2">
+                                <a href="${escapeHtml(pipelineData.image)}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-xl p-2 border border-slate-200 overflow-hidden" aria-label="Open pipeline figure for ${escapeHtml(pub.title)}">
+                                    <img src="${escapeHtml(pipelineData.image)}" alt="Pipeline diagram for ${escapeHtml(pub.title)}" loading="lazy" decoding="async" class="w-full h-auto md:h-40 object-contain rounded-lg">
+                                </a>
+                                ${pipelineData.caption ? `<figcaption class="status-title text-[11px] leading-snug">${escapeHtml(pipelineData.caption)}</figcaption>` : ''}
+                            </figure>`
+                        : '';
+
+                    return `
+                        <li class="surface-card--static rounded-2xl p-5 sm:p-6">
+                            <div class="${pipelineData ? 'flex flex-col md:flex-row gap-5 md:gap-6 items-start' : ''}">
+                                ${pipelineFigure}
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                                        <span class="status-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(pub.venue)}</span>
+                                        <span class="ict-tag text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(pub.area)}</span>
+                                        ${highlightBadge}
+                                        ${extraBadges}
+                                        ${awardBadges}
+                                    </div>
+
+                                    <h3 class="heading text-lg sm:text-xl font-bold leading-snug mb-2">
+                                        ${escapeHtml(pub.title)}
+                                    </h3>
+
+                                    <p class="subtitle text-sm leading-relaxed ${authorNoteHtml ? 'mb-1' : 'mb-4'}">
+                                        ${authorsHtml}
+                                    </p>
+                                    ${authorNoteHtml}
+
+                                    <details class="mb-4 group">
+                                        <summary class="cursor-pointer select-none text-xs font-semibold accent-cyan inline-flex items-center gap-1">
+                                            <span>Abstract</span>
+                                        </summary>
+                                        <p class="subtitle text-sm leading-relaxed text-justify mt-2 pt-2 border-t divider">
+                                            ${escapeHtml(pub.abstract)}
+                                        </p>
+                                    </details>
+
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        ${actionLinks.join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>`;
+                }).join('');
+
+                return `
+                    <section aria-label="Publications from ${escapeHtml(year)}">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h2 class="heading text-2xl font-black tracking-tight tabular-nums">${escapeHtml(year)}</h2>
+                            <div class="h-px flex-1 border-t divider"></div>
+                        </div>
+                        <ul class="flex flex-col gap-4">
+                            ${items}
+                        </ul>
+                    </section>`;
+            }).join('');
+
+            const remaining = filtered.length - visible.length;
+            const loadMoreHtml = hasMore
+                ? `
+                    <div id="pub-sentinel" class="flex flex-col items-center gap-2 pt-2">
+                        <button type="button" id="pub-load-more" class="action-chip px-5 py-2 rounded-full text-xs sm:text-sm font-medium">
+                            Load more (${remaining} remaining)
+                        </button>
+                    </div>`
+                : '';
+
+            container.innerHTML = sectionsHtml + loadMoreHtml;
+
+            if (hasMore) {
+                const loadMoreBtn = document.getElementById('pub-load-more');
+                if (loadMoreBtn) {
+                    loadMoreBtn.addEventListener('click', loadMorePublications);
+                }
+
+                const sentinel = document.getElementById('pub-sentinel');
+                if (sentinel && 'IntersectionObserver' in window) {
+                    sentinelObserver = new IntersectionObserver(entries => {
+                        if (entries.some(entry => entry.isIntersecting)) {
+                            loadMorePublications();
+                        }
+                    }, { rootMargin: '200px 0px' });
+                    sentinelObserver.observe(sentinel);
+                }
+            }
+        }
+
+        document.getElementById('area-filters').addEventListener('click', event => {
+            const btn = event.target.closest('button[data-area]');
+            if (!btn) return;
+            state.area = btn.dataset.area;
+            renderFilterButtons();
+            renderPublications();
+        });
+
+        document.getElementById('year-filters').addEventListener('click', event => {
+            const btn = event.target.closest('button[data-year]');
+            if (!btn) return;
+            state.year = btn.dataset.year;
+            renderFilterButtons();
+            renderPublications();
+        });
+
+        document.getElementById('pub-search').addEventListener('input', event => {
+            state.query = event.target.value;
+            renderPublications();
+        });
+
+        function normalizePipeline(pipeline) {
+            if (!pipeline) return null;
+            if (typeof pipeline === 'string' && pipeline.trim()) {
+                return { image: pipeline.trim(), caption: '' };
+            }
+            if (typeof pipeline === 'object' && typeof pipeline.image === 'string' && pipeline.image.trim()) {
+                return { image: pipeline.image.trim(), caption: pipeline.caption || '' };
+            }
+            return null;
+        }
+
+        const bibtexDialog = document.getElementById('bibtex-dialog');
+        const bibtexCode = document.getElementById('bibtex-code');
+        const bibtexPaperTitle = document.getElementById('bibtex-paper-title');
+        const copyStatus = document.getElementById('copy-status');
+
+        document.getElementById('publications-container').addEventListener('click', event => {
+            const bibBtn = event.target.closest('button[data-bibtex-id]');
+            if (!bibBtn) return;
+            const pub = PUBLICATIONS.find(p => p.id === bibBtn.dataset.bibtexId);
+            if (!pub) return;
+            bibtexPaperTitle.textContent = pub.title;
+            bibtexCode.textContent = pub.bibtex;
+            copyStatus.textContent = '';
+            bibtexDialog.showModal();
+        });
+
+        document.getElementById('bibtex-close').addEventListener('click', () => {
+            bibtexDialog.close();
+        });
+
+        bibtexDialog.addEventListener('click', event => {
+            if (event.target === bibtexDialog) {
+                bibtexDialog.close();
+            }
+        });
+
+        document.getElementById('bibtex-copy').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(bibtexCode.textContent);
+                copyStatus.textContent = 'Copied!';
+            } catch (_) {
+                copyStatus.textContent = 'Select text to copy';
+            }
+        });
+
+        async function loadPublications() {
+            const container = document.getElementById('publications-container');
+            const countEl = document.getElementById('pub-count');
+            countEl.textContent = 'Loading...';
+            container.innerHTML = `
+                <div class="surface-card rounded-2xl p-10 text-center">
+                    <p class="subtitle text-sm">Loading publications...</p>
+                </div>`;
+
+            try {
+                const res = await fetch('data/publications.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                PUBLICATIONS = Array.isArray(data) ? data : [];
+                years = ['All', ...Array.from(new Set(PUBLICATIONS.map(p => p.year))).sort((a, b) => b - a)];
+                renderFilterButtons();
+                renderPublications();
+            } catch (err) {
+                countEl.textContent = 'Failed to load';
+                container.innerHTML = `
+                    <div class="surface-card rounded-2xl p-10 text-center">
+                        <p class="heading font-semibold text-base mb-1">Could not load publications</p>
+                        <p class="subtitle text-sm">Check that <code class="font-mono">data/publications.json</code> exists and serve the site over HTTP (e.g. GitHub Pages or a local server).</p>
+                    </div>`;
+            }
+        }
+
+        renderFilterButtons();
+        loadPublications();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>JCR Impact Factors - CoTuLabs</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .jcr-table thead tr {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .jcr-table tbody tr + tr {
+            border-top: 1px solid rgba(148, 163, 184, 0.08);
+        }
+        .jcr-table tbody tr:hover {
+            background-color: rgba(148, 163, 184, 0.05);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col overflow-x-hidden relative">
+    <div id="backdrop-mount"></div>
+    <div id="header-mount"></div>
+
+    <main id="main-content" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+        <section class="text-center mb-8">
+            <div class="pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium mb-4">
+                <span id="jcr-year-badge" class="font-bold accent-cyan">JCR</span>
+                <span>Journal Quartile Ranking List</span>
+            </div>
+
+            <h1 id="jcr-heading" class="heading text-3xl sm:text-5xl font-black tracking-tight mb-3">
+                JCR Impact Factors
+            </h1>
+
+            <p class="subtitle text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Search journals by name, ISSN/EISSN, Web of Science category, index, and quartile.
+            </p>
+        </section>
+
+        <section aria-label="Filter journals" class="surface-card--static rounded-2xl p-4 sm:p-5 mb-6 flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="relative md:col-span-5">
+                    <label for="jcr-search" class="sr-only">Search journals</label>
+                    <svg class="w-4 h-4 status-title absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+                    </svg>
+                    <input id="jcr-search" type="search" placeholder="Search journal, ISSN, EISSN, or category..." class="search-input w-full pl-10 pr-4 py-2 rounded-full text-sm">
+                </div>
+
+                <div class="md:col-span-4">
+                    <label for="jcr-category" class="sr-only">Filter by WoS Subject Category</label>
+                    <select id="jcr-category" class="search-input w-full px-3.5 py-2 rounded-full text-sm">
+                        <option value="All">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-3">
+                    <label for="jcr-sort" class="sr-only">Sort journals</label>
+                    <select id="jcr-sort" class="search-input w-full px-3.5 py-2 rounded-full text-sm">
+                        <option value="no-asc">Rank (No. 1 &rarr; N)</option>
+                        <option value="if-desc">Impact Factor (High &rarr; Low)</option>
+                        <option value="if-asc">Impact Factor (Low &rarr; High)</option>
+                        <option value="name-asc">Journal Name (A &rarr; Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="quartile-filters" role="group" aria-label="Filter by quartile" class="flex flex-wrap items-center gap-1.5"></div>
+                    <span class="status-title text-xs px-1 hidden sm:inline" aria-hidden="true">|</span>
+                    <div id="index-filters" role="group" aria-label="Filter by WoS Index" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+                <p id="jcr-count" aria-live="polite" class="status-title text-xs sm:text-sm tabular-nums"></p>
+            </div>
+        </section>
+
+        <section aria-label="Journal list" class="surface-card--static rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="jcr-table w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-[11px] uppercase tracking-wider status-title font-semibold">
+                            <th scope="col" class="py-3 pl-4 pr-2 w-16">No.</th>
+                            <th scope="col" class="py-3 px-3 min-w-[240px]">Journal Name</th>
+                            <th scope="col" class="py-3 px-3 whitespace-nowrap">ISSN / EISSN</th>
+                            <th scope="col" class="py-3 px-3 text-right whitespace-nowrap">IF</th>
+                            <th scope="col" class="py-3 px-3 min-w-[200px]">WoS Subject Category</th>
+                            <th scope="col" class="py-3 px-3 whitespace-nowrap">Index</th>
+                            <th scope="col" class="py-3 pl-2 pr-4 text-center whitespace-nowrap">Quartile</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jcr-tbody" class="text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+
+            <nav id="jcr-pagination" aria-label="Table pagination" class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs hidden" style="border-top: 1px solid rgba(148, 163, 184, 0.12);">
+                <p id="jcr-page-info" class="status-title tabular-nums"></p>
+                <div id="jcr-page-buttons" class="flex flex-wrap items-center gap-1"></div>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="relative z-10 flex flex-col items-center gap-2 pb-6 pt-4 px-4 text-center">
+        <p class="status-title text-[10px] opacity-75">
+            &copy; 2026 CoTuLabs. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script>
+        initCoTuLabsPage('jcr');
+
+        const QUARTILES = ['All', 'Q1', 'Q2', 'Q3', 'Q4', 'N/A'];
+        const INDEXES = ['All', 'SCIE', 'SSCI', 'ESCI', 'AHCI'];
+        const PAGE_SIZE = 20;
+
+        let ALL_ROWS = [];
+        let lastFiltered = [];
+        let searchTimer = null;
+
+        const state = {
+            query: '',
+            quartile: 'All',
+            wosIndex: 'All',
+            category: 'All',
+            sort: 'no-asc',
+            page: 1
+        };
+
+        function parseIF(val) {
+            if (!val || val === 'N/A') return -1;
+            if (val.startsWith('<')) return 0.05;
+            const num = parseFloat(val);
+            return Number.isNaN(num) ? -1 : num;
+        }
+
+        function getQuartileClass(q) {
+            if (q === 'Q1') return 'status-pill';
+            if (q === 'Q2') return 'badge-gold';
+            return 'ict-tag';
+        }
+
+        function renderFilterPills() {
+            document.getElementById('quartile-filters').innerHTML = QUARTILES.map(q => {
+                const pressed = state.quartile === q ? 'true' : 'false';
+                return `<button type="button" data-quartile="${escapeHtml(q)}" aria-pressed="${pressed}" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium">${escapeHtml(q)}</button>`;
+            }).join('');
+
+            document.getElementById('index-filters').innerHTML = INDEXES.map(idx => {
+                const pressed = state.wosIndex === idx ? 'true' : 'false';
+                return `<button type="button" data-index="${escapeHtml(idx)}" aria-pressed="${pressed}" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium">${escapeHtml(idx)}</button>`;
+            }).join('');
+        }
+
+        function populateCategories() {
+            const cats = Array.from(new Set(ALL_ROWS.map(r => r[5]).filter(Boolean))).sort();
+            const select = document.getElementById('jcr-category');
+            const options = ['<option value="All">All Categories (' + cats.length + ')</option>'];
+            for (const c of cats) {
+                options.push(`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`);
+            }
+            select.innerHTML = options.join('');
+        }
+
+        function getFilteredRows() {
+            const q = state.query.trim().toLowerCase();
+            const filtered = ALL_ROWS.filter(row => {
+                if (state.quartile !== 'All' && row[7] !== state.quartile) return false;
+                if (state.wosIndex !== 'All' && !row[6].includes(state.wosIndex)) return false;
+                if (state.category !== 'All' && row[5] !== state.category) return false;
+                if (q) {
+                    const match =
+                        row[1].toLowerCase().includes(q) ||
+                        row[2].toLowerCase().includes(q) ||
+                        row[3].toLowerCase().includes(q) ||
+                        row[5].toLowerCase().includes(q);
+                    if (!match) return false;
+                }
+                return true;
+            });
+
+            if (state.sort === 'if-desc') {
+                filtered.sort((a, b) => parseIF(b[4]) - parseIF(a[4]) || a[0] - b[0]);
+            } else if (state.sort === 'if-asc') {
+                filtered.sort((a, b) => {
+                    const av = parseIF(a[4]);
+                    const bv = parseIF(b[4]);
+                    if (av === -1 && bv === -1) return a[0] - b[0];
+                    if (av === -1) return 1;
+                    if (bv === -1) return -1;
+                    return av - bv || a[0] - b[0];
+                });
+            } else if (state.sort === 'name-asc') {
+                filtered.sort((a, b) => a[1].localeCompare(b[1]) || a[0] - b[0]);
+            } else {
+                filtered.sort((a, b) => a[0] - b[0]);
+            }
+
+            return filtered;
+        }
+
+        function buildPageRange(current, total) {
+            if (total <= 7) {
+                return Array.from({ length: total }, (_, i) => i + 1);
+            }
+            const pages = [1];
+            if (current > 3) pages.push('...');
+            const start = Math.max(2, current - 1);
+            const end = Math.min(total - 1, current + 1);
+            for (let p = start; p <= end; p++) pages.push(p);
+            if (current < total - 2) pages.push('...');
+            pages.push(total);
+            return pages;
+        }
+
+        function renderPagination(totalPages, startIdx, endIdx, totalItems) {
+            const nav = document.getElementById('jcr-pagination');
+            const info = document.getElementById('jcr-page-info');
+            const btnWrap = document.getElementById('jcr-page-buttons');
+
+            if (totalItems === 0 || totalPages <= 1) {
+                nav.classList.add('hidden');
+                return;
+            }
+
+            info.textContent = `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${totalItems.toLocaleString()}`;
+            const range = buildPageRange(state.page, totalPages);
+
+            const parts = [];
+            parts.push(`<button type="button" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} class="filter-pill px-2.5 py-1 rounded-full font-medium disabled:opacity-40 disabled:pointer-events-none">&lsaquo; Prev</button>`);
+            for (const item of range) {
+                if (item === '...') {
+                    parts.push('<span class="status-title px-1.5">...</span>');
+                } else {
+                    const pressed = item === state.page ? 'true' : 'false';
+                    parts.push(`<button type="button" data-page="${item}" aria-pressed="${pressed}" class="filter-pill px-2.5 py-1 rounded-full font-medium tabular-nums">${item}</button>`);
+                }
+            }
+            parts.push(`<button type="button" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''} class="filter-pill px-2.5 py-1 rounded-full font-medium disabled:opacity-40 disabled:pointer-events-none">Next &rsaquo;</button>`);
+
+            btnWrap.innerHTML = parts.join('');
+            nav.classList.remove('hidden');
+        }
+
+        function renderRows(recompute = true) {
+            if (recompute) {
+                state.page = 1;
+                lastFiltered = getFilteredRows();
+            }
+
+            const totalItems = lastFiltered.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+            state.page = Math.min(Math.max(1, state.page), totalPages);
+
+            const countEl = document.getElementById('jcr-count');
+            countEl.textContent = `${totalItems.toLocaleString()} ${totalItems === 1 ? 'entry' : 'entries'}`;
+
+            const tbody = document.getElementById('jcr-tbody');
+
+            if (totalItems === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 px-4 text-center">
+                            <p class="heading font-semibold text-base mb-1">No matching journals</p>
+                            <p class="subtitle text-sm">Try adjusting your search query or filters.</p>
+                        </td>
+                    </tr>`;
+                renderPagination(0, 0, 0, 0);
+                return;
+            }
+
+            const startIdx = (state.page - 1) * PAGE_SIZE;
+            const endIdx = Math.min(startIdx + PAGE_SIZE, totalItems);
+            const visible = lastFiltered.slice(startIdx, endIdx);
+
+            tbody.innerHTML = visible.map(row => {
+                const [no, name, issn, eissn, ifVal, cat, wosIdx, quartile] = row;
+                const issnText = issn !== 'N/A' ? issn : '—';
+                const eissnText = eissn !== 'N/A' ? eissn : '—';
+                return `
+                    <tr class="align-top transition-colors">
+                        <td class="py-2.5 pl-4 pr-2 text-xs status-title tabular-nums">${escapeHtml(no)}</td>
+                        <td class="py-2.5 px-3 font-semibold heading">${escapeHtml(name)}</td>
+                        <td class="py-2.5 px-3 text-xs subtitle tabular-nums whitespace-nowrap">
+                            <div>${escapeHtml(issnText)}</div>
+                            <div class="status-title">${escapeHtml(eissnText)}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-bold accent-cyan tabular-nums whitespace-nowrap">${escapeHtml(ifVal)}</td>
+                        <td class="py-2.5 px-3 text-xs subtitle">${escapeHtml(cat)}</td>
+                        <td class="py-2.5 px-3 text-xs subtitle whitespace-nowrap">${escapeHtml(wosIdx)}</td>
+                        <td class="py-2.5 pl-2 pr-4 text-center whitespace-nowrap">
+                            <span class="${getQuartileClass(quartile)} text-[11px] font-semibold px-2.5 py-0.5 rounded-full inline-block">${escapeHtml(quartile)}</span>
+                        </td>
+                    </tr>`;
+            }).join('');
+
+            renderPagination(totalPages, startIdx, endIdx, totalItems);
+        }
+
+        document.getElementById('quartile-filters').addEventListener('click', event => {
+            const btn = event.target.closest('button[data-quartile]');
+            if (!btn) return;
+            state.quartile = btn.dataset.quartile;
+            renderFilterPills();
+            renderRows(true);
+        });
+
+        document.getElementById('index-filters').addEventListener('click', event => {
+            const btn = event.target.closest('button[data-index]');
+            if (!btn) return;
+            state.wosIndex = btn.dataset.index;
+            renderFilterPills();
+            renderRows(true);
+        });
+
+        document.getElementById('jcr-category').addEventListener('change', event => {
+            state.category = event.target.value;
+            renderRows(true);
+        });
+
+        document.getElementById('jcr-sort').addEventListener('change', event => {
+            state.sort = event.target.value;
+            renderRows(true);
+        });
+
+        document.getElementById('jcr-search').addEventListener('input', event => {
+            clearTimeout(searchTimer);
+            const value = event.target.value;
+            searchTimer = setTimeout(() => {
+                state.query = value;
+                renderRows(true);
+            }, 150);
+        });
+
+        document.getElementById('jcr-page-buttons').addEventListener('click', event => {
+            const btn = event.target.closest('button[data-page]');
+            if (!btn || btn.disabled) return;
+            state.page = parseInt(btn.dataset.page, 10);
+            renderRows(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        async function loadJCR() {
+            const countEl = document.getElementById('jcr-count');
+            const tbody = document.getElementById('jcr-tbody');
+            countEl.textContent = 'Loading...';
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="py-10 px-4 text-center subtitle text-sm">Loading JCR dataset...</td>
+                </tr>`;
+
+            try {
+                const manifestRes = await fetch('data/jcr.json', { cache: 'no-store' });
+                if (!manifestRes.ok) throw new Error(`HTTP ${manifestRes.status}`);
+                const manifest = await manifestRes.json();
+
+                if (manifest.year) {
+                    document.getElementById('jcr-year-badge').textContent = `JCR ${manifest.year}`;
+                    document.title = `${manifest.year} JCR Impact Factors - CoTuLabs`;
+                }
+                if (manifest.title) {
+                    document.getElementById('jcr-heading').textContent = manifest.title;
+                }
+
+                const dataRes = await fetch(manifest.file, { cache: 'no-store' });
+                if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
+                const rows = await dataRes.json();
+                ALL_ROWS = Array.isArray(rows) ? rows : [];
+                populateCategories();
+                renderRows(true);
+            } catch (err) {
+                countEl.textContent = 'Failed to load';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 px-4 text-center">
+                            <p class="heading font-semibold text-base mb-1">Could not load JCR data</p>
+                            <p class="subtitle text-sm">Check that <code class="font-mono">data/jcr.json</code> exists and serve the site over HTTP.</p>
+                        </td>
+                    </tr>`;
+            }
+        }
+
+        renderFilterPills();
+        loadJCR();
+    </script>
+</body>
+
+</html>
