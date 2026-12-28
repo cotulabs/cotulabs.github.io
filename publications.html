@@ -69,13 +69,10 @@
         <div id="publications-container" class="flex flex-col gap-10"></div>
     </main>
 
-    <dialog id="bibtex-dialog" class="bibtex-dialog rounded-2xl max-w-2xl w-[92vw] p-0 shadow-2xl" aria-labelledby="bibtex-title">
+    <dialog id="bibtex-dialog" class="bibtex-dialog rounded-2xl max-w-2xl w-[92vw] p-0 shadow-2xl" aria-labelledby="bibtex-paper-title">
         <div class="p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4 mb-4">
-                <div>
-                    <h2 id="bibtex-title" class="heading text-lg font-bold">BibTeX Citation</h2>
-                    <p id="bibtex-paper-title" class="subtitle text-xs sm:text-sm mt-0.5 line-clamp-2"></p>
-                </div>
+                <p id="bibtex-paper-title" class="heading text-sm sm:text-base font-bold line-clamp-2"></p>
                 <button type="button" id="bibtex-close" aria-label="Close citation dialog" class="action-chip w-8 h-8 rounded-full inline-flex items-center justify-center flex-shrink-0">
                     <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -97,35 +94,31 @@
         </div>
     </dialog>
 
-    <dialog id="pipeline-dialog" class="bibtex-dialog rounded-2xl max-w-5xl w-[94vw] p-0 shadow-2xl" aria-labelledby="pipeline-title">
-        <div class="p-5 sm:p-6">
-            <div class="flex items-start justify-between gap-4 mb-4">
-                <div>
-                    <h2 id="pipeline-title" class="heading text-lg font-bold">Pipeline Figure</h2>
-                    <p id="pipeline-paper-title" class="subtitle text-xs sm:text-sm mt-0.5 line-clamp-2"></p>
+    <dialog id="pipeline-dialog" class="bibtex-dialog rounded-2xl max-w-[96vw] w-[96vw] max-h-[94vh] overflow-hidden p-0 shadow-2xl" aria-labelledby="pipeline-paper-title">
+        <div class="p-4 sm:p-5 flex flex-col gap-3 max-h-[94vh] overflow-hidden">
+            <div class="flex items-center justify-between gap-4 flex-shrink-0">
+                <p id="pipeline-paper-title" class="heading text-sm sm:text-base font-bold line-clamp-1 min-w-0"></p>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a id="pipeline-open" href="#" target="_blank" rel="noopener noreferrer" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
+                        <span>Open original</span>
+                        <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                    <button type="button" id="pipeline-close" aria-label="Close image viewer" class="action-chip w-8 h-8 rounded-full inline-flex items-center justify-center">
+                        <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
-                <button type="button" id="pipeline-close" aria-label="Close image viewer" class="action-chip w-8 h-8 rounded-full inline-flex items-center justify-center flex-shrink-0">
-                    <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
             </div>
 
-            <figure class="flex flex-col gap-3">
-                <div class="bg-white rounded-xl p-2 sm:p-4 border border-slate-200 overflow-auto max-h-[72vh]">
-                    <img id="pipeline-img" src="" alt="" class="w-full h-auto max-h-[66vh] object-contain mx-auto rounded-lg">
+            <figure class="flex flex-col gap-2 flex-1 min-h-0 overflow-hidden">
+                <div class="bg-white rounded-xl p-2 sm:p-3 border border-slate-200 overflow-hidden flex-1 min-h-0 flex items-center justify-center">
+                    <img id="pipeline-img" src="" alt="" class="max-w-full max-h-[76vh] w-auto h-auto object-contain rounded-lg">
                 </div>
-                <figcaption id="pipeline-caption" class="subtitle text-xs sm:text-sm leading-relaxed"></figcaption>
+                <figcaption id="pipeline-caption" class="subtitle text-xs sm:text-sm leading-snug flex-shrink-0"></figcaption>
             </figure>
-
-            <div class="flex items-center justify-end mt-4">
-                <a id="pipeline-open" href="#" target="_blank" rel="noopener noreferrer" class="action-chip px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
-                    <span>Open original</span>
-                    <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                </a>
-            </div>
         </div>
     </dialog>
 
@@ -150,6 +143,8 @@
         ];
 
         const STAR_ICON = '<svg class="w-3 h-3 flex-shrink-0" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.175 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z"/></svg>';
+
+        const BIBTEX_ICON = '<svg class="h-3.5 w-auto flex-shrink-0" viewBox="0 0 76 25" fill="currentColor" aria-hidden="true"><path d="M 0,0.004 L 0,0.602 C 1.73,0.602 2.007,0.602 2.007,1.719 L 2.007,15.176 C 2.007,16.293 1.734,16.293 0,16.293 L 0,16.891 L 8.496,16.891 C 11.656,16.891 13.707,14.641 13.707,12.391 C 13.707,10.164 11.679,8.262 9.039,8.086 C 11.406,7.618 13.062,6.036 13.062,4.157 C 13.062,2.106 11.039,0 7.851,0 L 0,0.004 z M 3.609,7.907 L 3.609,1.579 C 3.609,0.735 3.656,0.61 4.64,0.61 L 7.785,0.61 C 10.214,0.61 11.296,2.594 11.296,4.133 C 11.296,6.02 9.796,7.907 7.144,7.907 L 3.609,7.907 z M 4.64,16.305 C 3.66,16.305 3.613,16.18 3.613,15.336 L 3.613,8.309 L 8.156,8.309 C 10.683,8.309 11.914,10.575 11.914,12.395 C 11.914,14.211 10.515,16.305 7.839,16.305 M 18.41,5.997 C 18.41,4.934 18.535,4.809 20.328,4.809 L 20.328,4.211 C 19.488,4.235 18.199,4.286 17.554,4.286 C 16.91,4.286 15.621,4.239 14.781,4.211 L 14.781,4.809 C 16.492,4.809 16.613,4.934 16.613,5.997 L 16.613,15.114 C 16.613,16.176 16.496,16.301 14.781,16.301 L 14.781,16.899 C 15.621,16.875 16.91,16.829 17.554,16.829 C 18.199,16.829 19.484,16.875 20.328,16.899 L 20.328,16.301 C 18.535,16.301 18.41,16.18 18.41,15.114 M 21.75,4.204 L 21.75,4.801 C 23.386,4.801 23.507,4.95 23.507,5.965 L 23.507,15.133 C 23.507,16.149 23.386,16.297 21.75,16.297 L 21.75,16.895 L 29.226,16.895 C 31.972,16.895 33.707,15.215 33.707,13.489 C 33.707,11.883 32.121,10.524 29.968,10.254 C 31.726,9.887 33.136,8.774 33.136,7.34 C 33.136,5.786 31.406,4.204 28.707,4.204 L 21.75,4.204 z M 25.109,10.004 L 25.109,5.868 C 25.109,4.883 25.234,4.809 26.109,4.809 L 28.511,4.809 C 30.789,4.809 31.164,6.731 31.164,7.321 C 31.164,8.207 30.515,10.004 27.91,10.004 L 25.109,10.004 z M 25.109,10.504 L 28.828,10.504 C 30.933,10.504 31.605,12.411 31.605,13.465 C 31.605,14.594 30.789,16.301 28.531,16.301 L 26.101,16.301 C 25.234,16.301 25.113,16.227 25.113,15.223 M 48.628,0.047 L 34.328,0.047 L 33.91,5.524 L 34.355,5.524 C 34.675,1.422 35.027,0.704 38.867,0.704 C 39.312,0.704 40.035,0.704 40.234,0.704 C 40.707,0.778 40.707,1.079 40.707,1.649 L 40.707,15.129 C 40.707,16.024 40.632,16.297 38.546,16.297 L 37.843,16.297 L 37.843,16.895 C 39.031,16.872 40.269,16.848 41.484,16.848 C 42.695,16.848 43.937,16.872 45.124,16.895 L 45.124,16.297 L 44.433,16.297 C 42.378,16.297 42.304,16.024 42.304,15.129 L 42.304,1.649 C 42.304,1.102 42.304,0.805 42.75,0.704 C 42.945,0.704 43.664,0.704 44.109,0.704 C 47.898,0.704 48.269,1.418 48.589,5.524 L 49.035,5.524 M 60.957,18.133 L 60.511,18.133 C 59.968,21.805 59.648,23.801 55.292,23.801 L 51.855,23.801 C 50.867,23.801 50.82,23.676 50.82,22.825 L 50.82,15.903 L 53.156,15.903 C 55.492,15.903 55.714,16.758 55.714,18.848 L 56.113,18.848 L 56.113,12.407 L 55.714,12.407 C 55.714,14.461 55.492,15.301 53.156,15.301 L 50.82,15.301 L 50.82,9.164 C 50.82,8.329 50.867,8.204 51.855,8.204 L 55.242,8.204 C 59.074,8.204 59.519,9.727 59.867,13 L 60.312,13 L 59.718,7.524 L 47.179,7.524 L 47.179,8.204 C 48.933,8.204 49.214,8.204 49.214,9.317 L 49.214,22.68 C 49.214,23.793 48.937,23.793 47.179,23.793 L 47.179,24.391 L 60.066,24.391 M 67.73,7.524 L 71.394,2.227 C 71.761,1.707 72.507,0.637 74.539,0.61 L 74.539,0.012 C 73.972,0.059 73.031,0.059 72.437,0.059 C 71.621,0.059 70.605,0.059 69.988,0.012 L 69.988,0.61 C 70.781,0.684 70.976,1.18 70.976,1.579 C 70.976,1.875 70.855,2.075 70.679,2.321 L 67.41,7.063 L 63.746,1.7 C 63.574,1.43 63.55,1.352 63.55,1.278 C 63.55,1.055 63.82,0.633 64.64,0.61 L 64.64,0.012 C 63.847,0.059 62.636,0.059 61.82,0.059 C 61.179,0.059 59.941,0.059 59.343,0.012 L 59.343,0.61 C 60.703,0.61 61.148,0.661 61.695,1.43 L 66.472,8.446 L 62.164,14.739 C 61.101,16.278 59.492,16.305 59.019,16.305 L 59.019,16.903 C 59.585,16.856 60.527,16.856 61.121,16.856 C 61.789,16.856 62.953,16.856 63.57,16.903 L 63.57,16.305 C 62.804,16.231 62.582,15.735 62.582,15.336 C 62.582,15.016 62.703,14.84 62.828,14.664 L 66.789,8.883 L 71.097,15.215 C 71.292,15.489 71.292,15.563 71.292,15.637 C 71.292,15.832 71.07,16.258 70.203,16.309 L 70.203,16.907 C 70.996,16.86 72.207,16.86 73.023,16.86 C 73.664,16.86 74.902,16.86 75.503,16.907 L 75.503,16.309 C 73.917,16.309 73.667,16.188 73.175,15.489"/></svg>';
 
         let PUBLICATIONS = [];
         let years = ['All'];
@@ -298,7 +293,7 @@
                     }
                     const pipelineData = normalizePipeline(pub.pipeline);
                     if (pub.bibtex) {
-                        actionLinks.push(`<button type="button" data-bibtex-id="${escapeHtml(pub.id)}" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">BibTeX</button>`);
+                        actionLinks.push(`<button type="button" data-bibtex-id="${escapeHtml(pub.id)}" aria-label="Show BibTeX citation" title="BibTeX" class="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">${BIBTEX_ICON}</button>`);
                     }
 
                     const pipelineFigure = pipelineData
