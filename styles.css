@@ -64,6 +64,7 @@
 }
 
 body {
+    font-family: 'K2D', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: linear-gradient(to bottom, var(--sky-start) 0%, var(--sky-end) 100%);
     background-attachment: fixed;
     color: var(--text-primary);

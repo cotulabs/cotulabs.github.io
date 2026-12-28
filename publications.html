@@ -7,6 +7,9 @@
     <title>Publications - CoTuLabs</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -79,6 +82,38 @@
                     </svg>
                     <span>Copy BibTeX</span>
                 </button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="pipeline-dialog" class="bibtex-dialog rounded-2xl max-w-5xl w-[94vw] p-0 shadow-2xl" aria-labelledby="pipeline-title">
+        <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <h2 id="pipeline-title" class="heading text-lg font-bold">Pipeline Figure</h2>
+                    <p id="pipeline-paper-title" class="subtitle text-xs sm:text-sm mt-0.5 line-clamp-2"></p>
+                </div>
+                <button type="button" id="pipeline-close" aria-label="Close image viewer" class="action-chip w-8 h-8 rounded-full inline-flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <figure class="flex flex-col gap-3">
+                <div class="bg-white rounded-xl p-2 sm:p-4 border border-slate-200 overflow-auto max-h-[72vh]">
+                    <img id="pipeline-img" src="" alt="" class="w-full h-auto max-h-[66vh] object-contain mx-auto rounded-lg">
+                </div>
+                <figcaption id="pipeline-caption" class="subtitle text-xs sm:text-sm leading-relaxed"></figcaption>
+            </figure>
+
+            <div class="flex items-center justify-end mt-4">
+                <a id="pipeline-open" href="#" target="_blank" rel="noopener noreferrer" class="action-chip px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
+                    <span>Open original</span>
+                    <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
             </div>
         </div>
     </dialog>
@@ -258,9 +293,9 @@
                     const pipelineFigure = pipelineData
                         ? `
                             <figure class="w-full md:w-64 lg:w-72 flex-shrink-0 flex flex-col gap-2">
-                                <a href="${escapeHtml(pipelineData.image)}" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-xl p-2 border border-slate-200 overflow-hidden" aria-label="Open pipeline figure for ${escapeHtml(pub.title)}">
+                                <button type="button" data-pipeline-id="${escapeHtml(pub.id)}" class="block w-full bg-white rounded-xl p-2 border border-slate-200 overflow-hidden cursor-zoom-in hover:opacity-95 transition-opacity" aria-label="View pipeline figure for ${escapeHtml(pub.title)}">
                                     <img src="${escapeHtml(pipelineData.image)}" alt="Pipeline diagram for ${escapeHtml(pub.title)}" loading="lazy" decoding="async" class="w-full h-auto md:h-40 object-contain rounded-lg">
-                                </a>
+                                </button>
                                 ${pipelineData.caption ? `<figcaption class="status-title text-[11px] leading-snug">${escapeHtml(pipelineData.caption)}</figcaption>` : ''}
                             </figure>`
                         : '';
@@ -383,7 +418,28 @@
         const bibtexPaperTitle = document.getElementById('bibtex-paper-title');
         const copyStatus = document.getElementById('copy-status');
 
+        const pipelineDialog = document.getElementById('pipeline-dialog');
+        const pipelinePaperTitle = document.getElementById('pipeline-paper-title');
+        const pipelineImg = document.getElementById('pipeline-img');
+        const pipelineCaption = document.getElementById('pipeline-caption');
+        const pipelineOpen = document.getElementById('pipeline-open');
+
         document.getElementById('publications-container').addEventListener('click', event => {
+            const pipeBtn = event.target.closest('button[data-pipeline-id]');
+            if (pipeBtn) {
+                const pub = PUBLICATIONS.find(p => p.id === pipeBtn.dataset.pipelineId);
+                const pipe = pub ? normalizePipeline(pub.pipeline) : null;
+                if (!pipe) return;
+                pipelinePaperTitle.textContent = pub.title;
+                pipelineImg.src = pipe.image;
+                pipelineImg.alt = `Pipeline diagram for ${pub.title}`;
+                pipelineCaption.textContent = pipe.caption;
+                pipelineCaption.classList.toggle('hidden', !pipe.caption);
+                pipelineOpen.href = pipe.image;
+                pipelineDialog.showModal();
+                return;
+            }
+
             const bibBtn = event.target.closest('button[data-bibtex-id]');
             if (!bibBtn) return;
             const pub = PUBLICATIONS.find(p => p.id === bibBtn.dataset.bibtexId);
@@ -401,6 +457,16 @@
         bibtexDialog.addEventListener('click', event => {
             if (event.target === bibtexDialog) {
                 bibtexDialog.close();
+            }
+        });
+
+        document.getElementById('pipeline-close').addEventListener('click', () => {
+            pipelineDialog.close();
+        });
+
+        pipelineDialog.addEventListener('click', event => {
+            if (event.target === pipelineDialog) {
+                pipelineDialog.close();
             }
         });
 
