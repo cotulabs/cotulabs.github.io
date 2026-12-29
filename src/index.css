@@ -1,3 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'K2D', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 :root {
     --transition-duration: 2s;
     --sky-start: #020617;
@@ -56,9 +63,6 @@
     --badge-gold-bg: rgba(243, 204, 138, 0.14);
     --badge-gold-border: rgba(243, 204, 138, 0.45);
     --badge-gold-text: #f3cc8a;
-    --notice-bg: rgba(243, 204, 138, 0.08);
-    --notice-border: rgba(243, 204, 138, 0.32);
-    --notice-text: #f8e4be;
     --input-bg: rgba(2, 6, 23, 0.55);
     --dialog-bg: #0f172a;
 }
@@ -209,13 +213,6 @@ body {
     color: var(--badge-gold-text);
 }
 
-.notice-banner {
-    background-color: var(--notice-bg);
-    border: 1px solid var(--notice-border);
-    color: var(--notice-text);
-    backdrop-filter: blur(10px);
-}
-
 .search-input {
     background-color: var(--input-bg);
     border: 1px solid var(--control-border);
@@ -237,38 +234,20 @@ body {
 .ict-tag {
     background-color: var(--ict-bg);
     color: var(--ict-text);
-    transition: background-color var(--transition-duration) ease-in-out, color var(--transition-duration) ease-in-out;
 }
 
 .divider {
     border-color: var(--divider-color);
-    transition: border-color var(--transition-duration) ease-in-out;
 }
 
 .status-title {
     color: var(--text-muted);
-    transition: color var(--transition-duration) ease-in-out;
 }
 
 .status-pill {
     background-color: var(--status-bg);
     border: 1px solid var(--status-border);
     color: var(--status-text);
-    transition: background-color var(--transition-duration) ease-in-out, border-color var(--transition-duration) ease-in-out, color var(--transition-duration) ease-in-out;
-}
-
-.news-content {
-    transition: opacity 0.35s ease;
-}
-
-.news-content.is-fading {
-    opacity: 0;
-}
-
-.surface-card--static .status-pill,
-.surface-card--static .ict-tag,
-.surface-card--static .badge-gold {
-    transition: none;
 }
 
 .glow-1 {
@@ -318,6 +297,41 @@ dialog.bibtex-dialog::backdrop {
     backdrop-filter: blur(4px);
 }
 
+.jcr-table thead tr {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.jcr-table tbody tr + tr {
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.jcr-table tbody tr:hover {
+    background-color: rgba(148, 163, 184, 0.05);
+}
+
+.news-content {
+    transition: opacity 0.3s ease;
+}
+
+.news-content.is-fading {
+    opacity: 0;
+}
+
+.page-enter {
+    animation: page-fade-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .skip-link {
     position: absolute;
     left: -9999px;
@@ -336,7 +350,7 @@ dialog.bibtex-dialog::backdrop {
     left: 1rem;
 }
 
-:is(a, button, summary, input):focus-visible {
+:is(a, button, summary, input, select):focus-visible {
     outline: 2px solid var(--accent-cyan);
     outline-offset: 2px;
 }
@@ -404,7 +418,8 @@ dialog.bibtex-dialog::backdrop {
     .cai-rang-boat-1,
     .cai-rang-boat-2,
     .cai-rang-boat-3,
-    .cai-rang-boat-4 {
+    .cai-rang-boat-4,
+    .page-enter {
         animation: none;
     }
 }
