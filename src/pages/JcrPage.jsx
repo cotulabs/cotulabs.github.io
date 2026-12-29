@@ -162,7 +162,7 @@ export default function JcrPage() {
           </p>
         </section>
 
-        <section aria-label="Filter journals" className="surface-card--static rounded-2xl p-4 sm:p-5 mb-6 flex flex-col gap-4">
+        <section aria-label="Filter journals" className="jcr-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-col gap-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <div className="relative md:col-span-5">
               <label htmlFor="jcr-search" className="sr-only">Search journals</label>
@@ -256,7 +256,7 @@ export default function JcrPage() {
           </div>
         </section>
 
-        <section aria-label="Journal list" className="surface-card--static rounded-2xl overflow-hidden">
+        <section aria-label="Journal list" className="jcr-card rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="jcr-table w-full text-left border-collapse">
               <thead>
@@ -294,7 +294,7 @@ export default function JcrPage() {
                 )}
                 {status === 'ready' &&
                   visible.map(([no, name, issn, eissn, ifVal, cat, wosIdx, q]) => (
-                    <tr key={`${no}-${cat}`} className="align-top transition-colors">
+                    <tr key={`${no}-${cat}`} className="align-top">
                       <td className="py-2.5 pl-4 pr-2 text-xs status-title tabular-nums">{no}</td>
                       <td className="py-2.5 px-3 font-semibold heading">{name}</td>
                       <td className="py-2.5 px-3 text-xs subtitle tabular-nums whitespace-nowrap">
