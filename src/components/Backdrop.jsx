@@ -46,8 +46,7 @@ export default function Backdrop() {
             fill="var(--celestial-color)"
             style={{
               opacity: 'var(--sun-opacity)',
-              filter: 'drop-shadow(0 0 25px var(--celestial-shadow))',
-              transition: 'all var(--transition-duration) ease-in-out',
+              transition: 'opacity var(--transition-duration) ease-in-out, cx var(--transition-duration) ease-in-out, cy var(--transition-duration) ease-in-out',
             }}
           />
           <path
@@ -57,7 +56,6 @@ export default function Backdrop() {
             transform="translate(250, 100)"
             style={{
               opacity: 'var(--moon-opacity)',
-              filter: 'drop-shadow(0 0 15px var(--celestial-shadow))',
               transition: 'opacity var(--transition-duration) ease-in-out',
             }}
           />
@@ -108,9 +106,8 @@ export default function Backdrop() {
               y2="378"
               stroke="var(--bridge-light-color)"
               strokeWidth="1.5"
-              style={{ filter: 'drop-shadow(0 0 3px var(--bridge-light-color))' }}
             />
-            <g stroke="var(--bridge-light-color)" strokeWidth="0.8" opacity="0.7" style={{ filter: 'drop-shadow(0 0 2px var(--bridge-light-color))' }}>
+            <g stroke="var(--bridge-light-color)" strokeWidth="0.8" opacity="0.7">
               <line x1="450" y1="160" x2="420" y2="380" />
               <line x1="450" y1="175" x2="395" y2="380" />
               <line x1="450" y1="190" x2="370" y2="380" />
@@ -180,7 +177,6 @@ export default function Backdrop() {
               fill="#fef08a"
               style={{
                 opacity: 'var(--boat-light-opacity)',
-                filter: 'drop-shadow(0 0 6px #facc15)',
                 transition: 'opacity var(--transition-duration) ease-in-out',
               }}
             />

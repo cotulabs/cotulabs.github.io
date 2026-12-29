@@ -6,7 +6,7 @@
 }
 
 :root {
-    --transition-duration: 2s;
+    --transition-duration: 0.45s;
     --sky-start: #020617;
     --sky-end: #0f172a;
     --water-start: #020617;
@@ -252,11 +252,13 @@ body {
 
 .glow-1 {
     background-color: var(--glow-color-1);
+    transform: translateZ(0);
     transition: background-color var(--transition-duration) ease-in-out;
 }
 
 .glow-2 {
     background-color: var(--glow-color-2);
+    transform: translateZ(0);
     transition: background-color var(--transition-duration) ease-in-out;
 }
 
