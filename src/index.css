@@ -321,6 +321,10 @@ dialog.bibtex-dialog::backdrop {
     background-color: rgba(148, 163, 184, 0.05);
 }
 
+.news-list li + li {
+    border-top: 1px solid rgba(148, 163, 184, 0.08);
+}
+
 .news-content {
     transition: opacity 0.3s ease;
 }

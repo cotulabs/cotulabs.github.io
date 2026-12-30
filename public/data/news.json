@@ -1,7 +1,12 @@
 [
   {
     "date": "Nov 2026",
-    "text": "ViCLIP-OT published in Machine Vision and Applications (Vol. 38).",
-    "link": "publications.html"
+    "category": "Publication",
+    "venue": "Machine Vision and Applications",
+    "venueUrl": "https://link.springer.com/journal/138",
+    "venueUrl": "https://link.springer.com/journal/138",
+    "text": "1 paper (ViCLIP-OT) accepted and published in Machine Vision and Applications (IF: 2.0).",
+    "link": "/publications",
+    "linkLabel": "View Paper"
   }
 ]

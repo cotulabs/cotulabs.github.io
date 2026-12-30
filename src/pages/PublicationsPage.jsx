@@ -368,7 +368,14 @@ export default function PublicationsPage() {
                               )}
                               {pub.links?.code && (
                                 <a href={pub.links.code} target="_blank" rel="noopener noreferrer" className="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
-                                  Code
+                                  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/github-light.svg" alt="" aria-hidden="true" className="w-4 h-4 flex-shrink-0" />
+                                  <span>Code</span>
+                                </a>
+                              )}
+                              {pub.links?.huggingface && (
+                                <a href={pub.links.huggingface} target="_blank" rel="noopener noreferrer" className="action-chip px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
+                                  <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/hugging-face.svg" alt="" aria-hidden="true" className="w-4 h-4 flex-shrink-0" />
+                                  <span>Hugging Face</span>
                                 </a>
                               )}
                               {pub.links?.dataset && (

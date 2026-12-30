@@ -101,9 +101,12 @@ export default function HomePage() {
             onMouseLeave={() => setPaused(false)}
             className="pill inline-flex max-w-xl items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full text-xs sm:text-sm"
           >
-            <span className="badge-gold text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full flex-shrink-0">
+            <Link
+              to="/news"
+              className="badge-gold text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full flex-shrink-0 hover:opacity-90"
+            >
               News
-            </span>
+            </Link>
             {target ? (
               target.external ? (
                 <a

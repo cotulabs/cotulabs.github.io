@@ -3,6 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
+  { to: '/news', label: 'News' },
   { to: '/publications', label: 'Publications' },
   { to: '/members', label: 'Members' },
 ];

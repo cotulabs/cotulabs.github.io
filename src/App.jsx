@@ -4,12 +4,14 @@ import { ThemeProvider } from './context/ThemeContext';
 import Backdrop from './components/Backdrop';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
+import NewsPage from './pages/NewsPage';
 import PublicationsPage from './pages/PublicationsPage';
 import MembersPage from './pages/MembersPage';
 import JcrPage from './pages/JcrPage';
 
 const TITLES = {
   '/': 'CoTuLabs - Computational Vision and Text Understanding Labs',
+  '/news': 'News - CoTuLabs',
   '/publications': 'Publications - CoTuLabs',
   '/members': 'Members - CoTuLabs',
   '/jcr': 'JCR Impact Factors - CoTuLabs',
@@ -31,6 +33,8 @@ function AppShell() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/index.html" element={<Navigate to="/" replace />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/news.html" element={<Navigate to="/news" replace />} />
         <Route path="/publications" element={<PublicationsPage />} />
         <Route path="/publications.html" element={<Navigate to="/publications" replace />} />
         <Route path="/members" element={<MembersPage />} />
